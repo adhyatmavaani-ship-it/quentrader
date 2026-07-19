@@ -1,0 +1,8 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { requireAdmin } from "@/lib/admin";
+const articleSchema = z.object({ id: z.string().uuid().optional(), title: z.string().min(3).max(180), slug: z.string().min(3).max(200).regex(/^[a-z0-9-]+$/), content: z.string().min(1), excerpt: z.string().optional(), status: z.enum(["draft", "published", "scheduled"]), categoryId: z.string().uuid().optional() });
+export async function saveArticle(input: unknown) { const article = articleSchema.parse(input); const { client, user } = await requireAdmin(); const payload = { title: article.title, slug: article.slug, content: article.content, excerpt: article.excerpt, status: article.status, category_id: article.categoryId, author_id: user.id, published_at: article.status === "published" ? new Date().toISOString() : null }; const request = article.id ? client.from("articles").update(payload).eq("id", article.id) : client.from("articles").insert(payload); const { error } = await request; if (error) throw new Error(error.message); revalidatePath("/admin"); }
+export async function deleteArticle(id: string) { const { client } = await requireAdmin(); const { error } = await client.from("articles").delete().eq("id", id); if (error) throw new Error(error.message); revalidatePath("/admin"); }
+export async function updateUserRole(id: string, role: "admin" | "editor" | "user") { const { client, user } = await requireAdmin(); if (id === user.id) throw new Error("You cannot change your own role."); const { error } = await client.from("profiles").update({ role }).eq("id", id); if (error) throw new Error(error.message); revalidatePath("/admin"); }

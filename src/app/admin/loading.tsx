@@ -1,0 +1,1 @@
+export default function Loading() { return <main className="mx-auto max-w-7xl px-5 py-12 sm:px-8"><div className="h-10 w-72 animate-pulse rounded bg-white/[.08]" /><div className="mt-8 grid gap-4 md:grid-cols-4">{Array.from({ length: 4 }, (_, index) => <div className="glass-card h-32 animate-pulse" key={index} />)}</div></main> }

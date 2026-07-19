@@ -1,0 +1,2 @@
+"use client";
+export default function DashboardError({ reset }: { error: Error; reset: () => void }) { return <main className="mx-auto max-w-3xl px-5 py-24 text-center"><p className="section-kicker">Dashboard unavailable</p><h1 className="mt-3 text-3xl font-semibold text-white">We could not load your dashboard.</h1><button onClick={reset} className="button-primary mt-7">Try again</button></main> }

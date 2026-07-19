@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main className="mx-auto grid min-h-[65vh] max-w-4xl place-items-center px-5 text-center"><div><p className="section-kicker">404 · Lost in the noise</p><h1 className="mt-3 text-5xl font-semibold tracking-tight text-white">That market page does not exist.</h1><p className="mt-5 text-slate-400">Return to a clearer view of the market.</p><Link href="/" className="button-primary mt-8">Back to QuenTrader</Link></div></main> }
